@@ -1,0 +1,30 @@
+# Versions below match the verified DNFSR environment.
+#
+# PyTorch (CUDA 12.4 build). Adjust the index URL for your CUDA version.
+torch==2.5.1 --index-url https://download.pytorch.org/whl/cu124
+torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cu124
+torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cu124
+
+# Diffusion / model stack
+diffusers==0.34.0
+transformers==4.46.3
+accelerate==1.1.0
+peft==0.17.0
+sentencepiece==0.2.1
+protobuf==6.32.0
+
+# Image / data processing
+opencv-python==4.12.0.88
+numpy==2.2.6
+pillow==12.2.0
+scipy==1.15.3
+einops==0.8.1
+
+# Config, utilities
+omegaconf==2.3.0
+pyyaml==6.0.3
+tqdm==4.68.4
+
+# Metrics (CLIPIQA / MUSIQ / MANIQA / LPIPS / Q-Align); metric weights fetched on first use.
+# pyiqa pulls in timm as a dependency.
+pyiqa==0.1.15.post2

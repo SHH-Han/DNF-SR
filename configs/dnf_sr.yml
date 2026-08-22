@@ -1,0 +1,84 @@
+model: dnf_sr
+seed: 123
+flux_path: black-forest-labs/FLUX.1-Kontext-dev
+# Stage-2 DiffusionNFT with five IQA rewards and a light discriminator anchor.
+lora_path: ./ckpt/dual_sft            # Stage-1 SFT LoRA (RL starting point)
+fixed_prompt: 'Make this image more realistic and detailed.'
+fixed_prompt_path: null
+# CSV with columns: path,prompt (GT image path + caption). See README for format.
+dataset_txt_or_dir_paths: ["./data/high_quality.csv"]
+
+vae_lora_rank: 64
+flux_transformer_lora_rank: 64
+
+dinov3_convnext_size: large
+lambda_LRR: 5
+lambda_Dv3D: 5
+lambda_L1: 2
+lambda_GAN: 0.5
+lambda_sft: 0.2              # weight of the discriminator anchor
+anchor_mode: disc
+
+# DiffusionNFT reward: higher is better, so LPIPS and DISTS are negated in code.
+reward_w_clipiqa: 3.0
+reward_w_musiq: 1.0
+reward_w_maniqa_pipal: 0.5
+reward_w_lpips: 0.5
+reward_w_dists: 0.5
+reward_std_eps: 1.0e-4
+reward_zscore_clip: 3.0
+
+nft_beta: 1.0
+kl_beta: 1.0e-4
+advantage_clip: 5.0
+cdf_temperature: 5.0
+adv_mode: all
+adaptive_loss_eps: 1.0e-5
+old_adapter_decay_type: 1
+loss_micro_batch_size: 1
+timestep_sampling_type: logit_normal
+timestep_sampling_mean: 0.0
+timestep_sampling_std: 1.0
+mid_timestep: 244
+
+output_dir: ./outputs/dnf_sr
+resolution: 1024
+sample_batch_size: 8
+train_batch_size: 1
+max_train_steps: 600
+checkpointing_steps: 50
+save_img_steps: 25
+resume_from_checkpoint: null
+gradient_accumulation_steps: 1
+gradient_checkpointing: True
+enable_xformers_memory_efficient_attention: False
+learning_rate: 1.5e-5
+disc_learning_rate: 3e-6
+lr_scheduler: constant
+lr_warmup_steps: 100
+lr_num_cycles: 1
+lr_power: 1.0
+dataloader_num_workers: 8
+use_8bit_adam: False
+adam_beta1: 0.9
+adam_beta2: 0.999
+adam_weight_decay: 1e-4
+adam_epsilon: 1e-08
+max_grad_norm: 1.0
+logging_dir: logs
+allow_tf32: False
+mixed_precision: bf16
+
+# Checkpoint evaluation matches dual_sft.yml: x4 output and 1024 processing.
+eval_enabled: True
+eval_lr_dir: ./data/test_LR
+eval_hr_dir: ./data/test_HR
+eval_process_size: 1024
+eval_upscale: 4
+eval_seed: 42
+eval_align_method: adain
+eval_guidance_scale: 1.0
+eval_prompt: 'Make this image more realistic and detailed.'
+eval_metrics: [psnr, ssim, lpips, clipiqa, maniqa-pipal, musiq, qalign]
+eval_resize_to: gt
+eval_max_images: null
