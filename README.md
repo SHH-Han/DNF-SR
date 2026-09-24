@@ -1,6 +1,8 @@
 # DNF-SR
 
-This is the official PyTorch codes for the paper: **"DNF-SR: Dual-Input and Negative-Aware Feature Fine-Tuning for Real-World Image Super-Resolution"**.
+[![arXiv](https://img.shields.io/badge/arXiv-2609.15120-b31b1b.svg?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2609.15120)
+
+This is the official PyTorch implementation of **"DNF-SR: Dual-Input and Negative-Aware Feature Fine-Tuning for Real-World Image Super-Resolution"** (**CVPR 2026**).
 
 Real-world image super-resolution built on **FLUX.1-Kontext-dev**, trained in two stages:
 
@@ -118,6 +120,20 @@ To score an already-generated results folder without re-running inference:
 
 ```bash
 python eval_metrics.py --pred_dir <SR_dir> [--gt_dir <GT_dir>]
+```
+
+## Citation
+
+If you find DNF-SR useful in your research, please cite:
+
+```bibtex
+@inproceedings{han2026dnf,
+  title={DNF-SR: Dual-Input and Negative-Aware Feature Fine-Tuning for Real-World Image Super-Resolution},
+  author={Han, Shuhao and Liao, Wenjie and Vance, Hayden and Dong, Hang and Zhang, Rui and Guo, Chun-Le and Li, Chongyi},
+  booktitle={CVPR},
+  pages={38176--38186},
+  year={2026}
+}
 ```
 
 ## Acknowledgements
